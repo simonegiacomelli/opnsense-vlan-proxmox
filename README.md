@@ -92,43 +92,35 @@ Key OPNsense facts to use:
 3.2 Create one alias that represents “all internal networks”
 
 * Firewall → Aliases
-* Create an alias, e.g. “NET_LOCAL”
-* Put every internal subnet in it (VLAN10 net, VLAN20 net, …).
+* Create an alias (Type: Networks) e.g. “NET_LOCAL”
+* Put every internal network in it (VLAN10 net, VLAN20 net, …).
   (You can include future/planned nets too.)
 
 This alias is the secret sauce to stop VLAN-to-VLAN with one rule and not care how many VLANs exist. This “NET_LOCAL” pattern is commonly used for exactly your requirement. ([OPNsense Forum][7])
 
 ────────────────────────────────────────
-4) The ruleset (put these on the GROUP: VLANS_INTERNAL)
+4) The ruleset (put these on the Firewall → Groups → VLANS_INTERNAL)
 
 Default deny is implicit in OPNsense if you don’t add pass rules.
 
 Create these group rules in this order (top to bottom):
 
-Rule A — allow clients to reach OPNsense services
+Rule A — allow clients to reach OPNsense DNS
 Action: Pass
 Interface: (group) VLANS_INTERNAL
 Source: VLANS_INTERNAL net (or “any” within the group)
 Destination: This Firewall
-Ports (typical):
+Ports (typical): DNS: TCP/UDP 53
 
-* DNS: TCP/UDP 53
-* NTP: UDP 123
-  If OPNsense is doing DHCP on each VLAN interface, also allow:
-* DHCPv4: UDP 67-68 (client→server is 68→67, replies 67→68; easiest is “DHCP” predefined or 67-68 UDP)
-  This “allow to This Firewall first” is important because later you will block access to other internal nets, and “This Firewall” traffic must still work. ([OPNsense Forum][8])
-
-Rule B — allow Internet but deny access to any internal VLAN network (in one step)
+Rule B — allow Internet but deny access to any internal VLAN network
 Action: Pass
 Interface: (group) VLANS_INTERNAL
 Source: VLANS_INTERNAL net
-Destination: ! NET_LOCAL   (destination inverted)
+Destination: ! NET_LOCAL (destination inverted)
 Destination port: any
 This means: “from any VLAN, allow to anything that is NOT one of our internal subnets”. In practice, that’s Internet (and anything else not in NET_LOCAL), while all inter-VLAN destinations are excluded automatically.
 This is the core rule that prevents cross-VLAN without needing per-VLAN deny rules, and adding a new VLAN only requires adding its subnet to NET_LOCAL. ([OPNsense Forum][7])
 
-Optional Rule C — if you also want to block access to the Proxmox host management IP(s)
-Add those IPs (or a “NET_MGMT” alias) into NET_LOCAL, or add a specific block rule above Rule B for those management addresses.
 
 That’s it for the default policy: with just those two passes, everything else is denied by default.
 
