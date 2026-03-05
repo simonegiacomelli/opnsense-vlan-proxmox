@@ -168,12 +168,12 @@ If you tell me:
 * and whether OPNsense is doing DHCP/DNS or you have separate servers,
   I can suggest the exact minimal port set for Rule A (some people also allow ICMP to “This Firewall” for easier troubleshooting).
 
-[1]: https://pve.proxmox.com/wiki/Network_Configuration?utm_source=chatgpt.com "Network Configuration"
-[2]: https://forum.proxmox.com/threads/proxmox-opnsense-vlan.90634/?utm_source=chatgpt.com "[TUTORIAL] - Proxmox OPNsense VLAN"
-[3]: https://docs.opnsense.org/manual/how-tos/vlan_and_lagg.html?utm_source=chatgpt.com "VLAN and LAGG Setup"
-[4]: https://docs.opnsense.org/manual/firewall_groups.html?utm_source=chatgpt.com "[Interface] Groups"
-[5]: https://docs.opnsense.org/manual/firewall.html?utm_source=chatgpt.com "Rules"
-[6]: https://docs.opnsense.org/manual/how-tos/security-zones.html?utm_source=chatgpt.com "Security Zones"
-[7]: https://forum.opnsense.org/index.php?topic=46094.0&utm_source=chatgpt.com "How to block inter vlan traffic?"
-[8]: https://forum.opnsense.org/index.php?topic=30318.0&utm_source=chatgpt.com "Prevent communication between vlans with rfc1918"
-[9]: https://forum.opnsense.org/index.php?topic=40972.0&utm_source=chatgpt.com "Firewall Rules Coming Through an Vlan Interface."
+[1]: https://pve.proxmox.com/wiki/Network_Configuration "Network Configuration"
+[2]: https://forum.proxmox.com/threads/proxmox-opnsense-vlan.90634/ "[TUTORIAL] - Proxmox OPNsense VLAN"
+[3]: https://docs.opnsense.org/manual/how-tos/vlan_and_lagg.html "VLAN and LAGG Setup"
+[4]: https://docs.opnsense.org/manual/firewall_groups.html "[Interface] Groups"
+[5]: https://docs.opnsense.org/manual/firewall.html "Rules"
+[6]: https://docs.opnsense.org/manual/how-tos/security-zones.html "Security Zones"
+[7]: https://forum.opnsense.org/index.php?topic=46094.0 "How to block inter vlan traffic?"
+[8]: https://forum.opnsense.org/index.php?topic=30318.0 "Prevent communication between vlans with rfc1918"
+[9]: https://forum.opnsense.org/index.php?topic=40972.0 "Firewall Rules Coming Through an Vlan Interface."
